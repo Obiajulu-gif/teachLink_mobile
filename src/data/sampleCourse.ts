@@ -65,7 +65,7 @@ export const sampleCourse: Course = {
           id: 'lesson-5',
           title: 'Navigation',
           content:
-            'React Navigation handles screens and navigation. Use Stack, Tab, or Drawer navigators. Our app uses a stack for Home, Profile, Settings, and CourseViewer.',
+            'Expo Router handles app screens with file-based routes. TeachLink uses route files for Home, Profile, Settings, and CourseViewer.',
           duration: 10,
           order: 5,
         },

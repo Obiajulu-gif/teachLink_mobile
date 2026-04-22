@@ -11,7 +11,6 @@ import {
   StyleSheet,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Course, Lesson, Note } from '../../types/course';
 import { useCourseProgress } from '../../hooks/useCourseProgress';
 import LessonCarousel from './LessonCarousel';

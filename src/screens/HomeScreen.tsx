@@ -1,12 +1,17 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
-import { sampleCourse } from '../data/sampleCourse';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
+interface HomeScreenProps {
+    onStartLearning: () => void;
+    onOpenProfile: (userId: string) => void;
+    onOpenSettings: () => void;
+}
 
-export default function HomeScreen({ navigation }: Props) {
+export default function HomeScreen({
+    onStartLearning,
+    onOpenProfile,
+    onOpenSettings,
+}: HomeScreenProps) {
     return (
         <ScrollView 
             className="flex-1 bg-gray-50 dark:bg-slate-800"
@@ -23,11 +28,7 @@ export default function HomeScreen({ navigation }: Props) {
             {/* Course Viewer Button - Primary */}
             <TouchableOpacity
                 style={styles.primaryButton}
-                onPress={() =>
-                    navigation.navigate('CourseViewer', {
-                        course: sampleCourse,
-                    })
-                }
+                onPress={onStartLearning}
             >
                 <View style={styles.buttonContent}>
                     <Text style={styles.buttonIcon}>📚</Text>
@@ -43,7 +44,7 @@ export default function HomeScreen({ navigation }: Props) {
                 {/* Profile Button */}
                 <TouchableOpacity
                     style={styles.secondaryButton}
-                    onPress={() => navigation.navigate('Profile', { userId: '123' })}
+                    onPress={() => onOpenProfile('123')}
                 >
                     <View style={styles.secondaryButtonContent}>
                         <Text style={styles.secondaryIcon}>👤</Text>
@@ -58,7 +59,7 @@ export default function HomeScreen({ navigation }: Props) {
                 {/* Settings Button */}
                 <TouchableOpacity
                     style={styles.secondaryButton}
-                    onPress={() => navigation.navigate('Settings')}
+                    onPress={onOpenSettings}
                 >
                     <View style={styles.secondaryButtonContent}>
                         <Text style={styles.secondaryIcon}>⚙️</Text>

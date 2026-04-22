@@ -1,18 +1,23 @@
 import React from 'react';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
 import MobileCourseViewer from '../components/mobile/MobileCourseViewer';
+import { Course } from '../types/course';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'CourseViewer'>;
+interface CourseViewerScreenProps {
+  course: Course;
+  initialLessonId?: string;
+  onBack?: () => void;
+}
 
-export default function CourseViewerScreen({ route, navigation }: Props) {
-  const { course, initialLessonId } = route.params;
-
+export default function CourseViewerScreen({
+  course,
+  initialLessonId,
+  onBack,
+}: CourseViewerScreenProps) {
   return (
     <MobileCourseViewer
       course={course}
       initialLessonId={initialLessonId}
-      onBack={() => navigation.goBack()}
+      onBack={onBack}
     />
   );
 }
