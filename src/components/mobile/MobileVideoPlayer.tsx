@@ -9,7 +9,15 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { Audio, AVPlaybackStatus, AVPlaybackStatusToSet, ResizeMode, Video } from 'expo-av';
+import {
+  Audio,
+  AVPlaybackStatus,
+  AVPlaybackStatusToSet,
+  InterruptionModeAndroid,
+  InterruptionModeIOS,
+  ResizeMode,
+  Video,
+} from 'expo-av';
 import * as Network from 'expo-network';
 
 import VideoControls from './VideoControls';
@@ -29,6 +37,15 @@ import {
 const AUTO_HIDE_MS = 3000;
 const DEFAULT_ASPECT_RATIO = 16 / 9;
 const DEFAULT_RATES = [0.75, 1, 1.25, 1.5, 2];
+const DEFAULT_AUDIO_MODE = {
+  allowsRecordingIOS: false,
+  interruptionModeIOS: InterruptionModeIOS.MixWithOthers,
+  playsInSilentModeIOS: false,
+  staysActiveInBackground: false,
+  interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
+  shouldDuckAndroid: true,
+  playThroughEarpieceAndroid: false,
+};
 
 export type MobileVideoPlayerProps = {
   sources: VideoSource[];
@@ -309,15 +326,12 @@ const MobileVideoPlayer = ({
     if (!enableBackgroundAudio) {
       return;
     }
-    let previousMode: Awaited<ReturnType<typeof Audio.getAudioModeAsync>> | null = null;
     const configure = async () => {
       try {
-        previousMode = await Audio.getAudioModeAsync();
         await Audio.setAudioModeAsync({
-          ...previousMode,
           allowsRecordingIOS: false,
-          interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DUCK_OTHERS,
-          interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DUCK_OTHERS,
+          interruptionModeIOS: InterruptionModeIOS.DuckOthers,
+          interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
           playsInSilentModeIOS: false,
           staysActiveInBackground: true,
           shouldDuckAndroid: true,
@@ -329,9 +343,7 @@ const MobileVideoPlayer = ({
     };
     configure();
     return () => {
-      if (previousMode) {
-        Audio.setAudioModeAsync(previousMode).catch(() => {});
-      }
+      Audio.setAudioModeAsync(DEFAULT_AUDIO_MODE).catch(() => {});
     };
   }, [enableBackgroundAudio]);
 

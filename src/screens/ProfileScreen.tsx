@@ -1,13 +1,11 @@
 import React from 'react';
 import { View, Text } from 'react-native';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { RootStackParamList } from '../navigation/types';
 
-type Props = NativeStackScreenProps<RootStackParamList, 'Profile'>;
+interface ProfileScreenProps {
+    userId: string;
+}
 
-export default function ProfileScreen({ route }: Props) {
-    const { userId } = route.params;
-
+export default function ProfileScreen({ userId }: ProfileScreenProps) {
     return (
         <View className="flex-1 items-center justify-center bg-white dark:bg-gray-900">
             <Text className="text-2xl font-bold text-gray-900 dark:text-white">

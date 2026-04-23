@@ -1,13 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./App.{js,jsx,ts,tsx}",
     "./app/**/*.{js,jsx,ts,tsx}",
     "./src/**/*.{js,jsx,ts,tsx}",
   ],
   presets: [require("nativewind/preset")],
   theme: {
-<<<<<<< HEAD
     extend: {
       colors: {
         primary: {
@@ -36,9 +34,6 @@ module.exports = {
         'btn-gradient': ['90deg', '#20afe7 0%', '#2c8aec 50%', '#586ce9 100%'],
       },
     },
-=======
-    extend: {},
->>>>>>> b932655445289cc6885ffad4b922c05b464845b2
   },
   plugins: [],
 };

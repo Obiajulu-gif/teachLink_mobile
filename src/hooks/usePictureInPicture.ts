@@ -4,7 +4,7 @@ import { AppState, Platform } from 'react-native';
 import type { Video } from 'expo-av';
 
 type UsePictureInPictureParams = {
-  videoRef: RefObject<Video>;
+  videoRef: RefObject<Video | null>;
   isPlaying: boolean;
 };
 
